@@ -1,11 +1,27 @@
-const express = require('express'); // needs node express
+//puls in express
+const express = require('express');
+
+//loads secrets into env file
+require ('dotenv').config();
+
+//resrtn routes
+const restautantRoutes = require('./routes/restaurantRoutes');
+
+//make sthe app
 const app = express();
-const PORT = 3000;
 
-app.get('/', (req, res) => {
-  res.send('Hello To Dinner Byte!'); // hello message for the builder
-});
+//lets server reads json from request
+app.use(express.json());
+//serve the files in client fodler
+app.use(express.static('client'));
 
+//plug the restautant route int uderde api 
+app.use('/api/restaurants', restautantRoutes);
+
+//this picks the port from thr render 
+const PORT = process.env.PORT || 3000;
+
+//starting the server
 app.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:${PORT}`); // server running message
+  console.log(`Server is running on http:/localhost:${PORT}`);
 });
