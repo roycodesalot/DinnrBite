@@ -5,7 +5,7 @@ const { Pool, Connection } = require('pg');
 require('dotenv').config();
 
 //pool talking to neon
-const pool = new pool({
+const pool = new Pool({
     ConnectionString: process.env.DATABASE_URL,
     ssl: { rejectUnauthorized: false}
 });

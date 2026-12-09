@@ -5,7 +5,7 @@ const express = require('express');
 require ('dotenv').config();
 
 //resrtn routes
-const restautantRoutes = require('./routes/restaurantRoutes');
+const restaurantRoutes = require('./routes/restaurantRoutes');
 
 //make sthe app
 const app = express();
@@ -16,7 +16,8 @@ app.use(express.json());
 app.use(express.static('client'));
 
 //plug the restautant route int uderde api 
-app.use('/api/restaurants', restautantRoutes);
+
+app.use('/api/restaurants', restaurantRoutes);
 
 //this picks the port from thr render 
 const PORT = process.env.PORT || 3000;

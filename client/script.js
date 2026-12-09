@@ -50,3 +50,21 @@ setInterval(function() {
     currentSlide = (currentSlide + 1) % slides.length;
     slides[currentSlide].classList.add("active");
 }, 5000);
+
+//loads the restaurants from the server and build the card
+async function loadRest() {
+    const response = await fetch('/api/restaurants');
+    const restaurants = await response.json();
+    const cardBox = document.querySelector('.cards');
+    cardBox.innerHTML = '';
+    restaurants.forEach(function(restaurant) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = '<h3>' + restaurant.name + '</h3><p>Cuisine: ' + restaurant.cuisine + '</p><p>Distance: ' + restaurant.distance_miles + ' miles</p><button class="reserve_btn">RESERVE</button><button class="call_btn">CALL</button>';
+        cardBox.appendChild(card);
+    });
+
+    //runs when page loads
+    loadRest();
+    
+}
