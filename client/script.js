@@ -63,8 +63,9 @@ async function loadRest() {
         card.innerHTML = '<h3>' + restaurant.name + '</h3><p>Cuisine: ' + restaurant.cuisine + '</p><p>Distance: ' + restaurant.distance_miles + ' miles</p><button class="reserve_btn">RESERVE</button><button class="call_btn">CALL</button>';
         cardBox.appendChild(card);
     });
+    
+}
 
     //runs when page loads
     loadRest();
-    
-}
+
