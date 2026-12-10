@@ -1,12 +1,12 @@
 //pulls in the pool toole from pg
-const { Pool, Connection } = require('pg');
+const { Pool } = require('pg');
 
 //loads the sercets from the env file
 require('dotenv').config();
 
 //pool talking to neon
 const pool = new Pool({
-    ConnectionString: process.env.DATABASE_URL,
+    connectionString: process.env.DATABASE_URL,
     ssl: { rejectUnauthorized: false}
 });
 
