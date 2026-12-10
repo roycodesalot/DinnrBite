@@ -1,83 +1,70 @@
-//pulls in models 
-const model = require ('../models/restaurantModel');
+// this pulls in the model we just made
+const model = require('../models/restaurantModel');
 
-//gets all rest and send tem back
+// this gets all restaurants and sends them back
 async function getAllRestaurants(req, res) {
-    try{
+    try {
         const data = await model.getAllRes();
         res.status(200).json(data);
     } catch (err) {
-        console.error(err)
-        res.status(500).json({error: 'server error'});
+        console.error(err);
+        res.status(500).json({ error: 'server error' });
     }
-    
 }
 
-//gets one rest by it id
+// this gets one restaurant by its id
 async function getOneRestaurant(req, res) {
-    try{
+    try {
         const data = await model.getOneRes(req.params.id);
-        if (!data){
-            return res.stautus (404).json ({error: 'not found' });
+        if (!data) {
+            return res.status(404).json({ error: 'not found' });
         }
-        res.status(200).json(data);
-    } catch (err){
-        res.status(500).json({error: "server error"});
-
-    }
-    
-}
-
-async function createRestaurant(req, res) {
-    try{
-        const { name, cusuine, distance_miles } = req.body;
-        if(!name) {
-            return res.status (404).json ({error: 'name is required' });
-        }
-        const data = await model.create(name, cusuine, distance_miles);
         res.status(200).json(data);
     } catch (err) {
-        res.status(500).json({error: 'Server error'});
-
+        res.status(500).json({ error: 'server error' });
     }
-    
 }
 
-//updates res by its id
+// this adds a new restaurant
+async function createRestaurant(req, res) {
+    try {
+        const { name, cuisine, distance_miles } = req.body;
+        if (!name) {
+            return res.status(400).json({ error: 'name is required' });
+        }
+        const data = await model.create(name, cuisine, distance_miles);
+        res.status(201).json(data);
+    } catch (err) {
+        res.status(500).json({ error: 'server error' });
+    }
+}
 
+// this updates a restaurant by its id
 async function updateRestaurant(req, res) {
     try {
-        const {name, cusuine, distance_miles} = req.body;
-        const data = await model.updateRes(req.params.id, name, cusuine, distance_miles);
-        if (!data){
-            return res.status(404).son ({error: 'not found'});
-            
+        const { name, cuisine, distance_miles } = req.body;
+        const data = await model.updateRes(req.params.id, name, cuisine, distance_miles);
+        if (!data) {
+            return res.status(404).json({ error: 'not found' });
         }
         res.status(200).json(data);
-    }  catch (err) {
-        res.status(500).json ({error: 'server error'});
+    } catch (err) {
+        res.status(500).json({ error: 'server error' });
     }
-    
-
 }
 
-//delets rest by it id
+// this deletes a restaurant by its id
 async function deleteResuarant(req, res) {
     try {
         const data = await model.removeRes(req.params.id);
-        if(!data){
-            return res.status(404).json({error: 'not found'});
-
+        if (!data) {
+            return res.status(404).json({ error: 'not found' });
         }
         res.status(200).json(data);
-
-    } catch (err){
-        res.status(500).json ({error: "server error"});
-
-
+    } catch (err) {
+        res.status(500).json({ error: 'server error' });
     }
-    
 }
 
-//shares all five functions
-module.exports = {getAllRestaurants, getOneRestaurant, createRestaurant, updateRestaurant, deleteResuarant};
+// this shares all five functions with other files
+module.exports = { getAllRestaurants, getOneRestaurant, createRestaurant, updateRestaurant, deleteResuarant };
