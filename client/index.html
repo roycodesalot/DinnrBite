@@ -19,178 +19,221 @@
                     <img class="slide" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200" alt="Restaurant 2">
                     <img class="slide" src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1200" alt="Restaurant 3">
                 </div>
-
-                <!-- i log in here on the right side -->
                 <div class="login_side">
-                    <div
-                        id="g_id_onload"
-                        data-client_id="140277740954-euoqoqc09gjnh8f64roevf3rnv5m6lm6.apps.googleusercontent.com"
-                        data-callback="handleGoogleSignIn"
-                    >
+                    <div id="g_id_onload"
+                         data-client_id="140277740954-euoqoqc09gjnh8f64roevf3rnv5m6lm6.apps.googleusercontent.com"
+                         data-callback="handleGoogleSignIn">
                     </div>
                     <div class="welcome_box">
                         <h1>Welcome to DinnrBite</h1>
                         <p>Can't decide where to eat?</p>
-
-                        <!-- i type my email and password here -->
                         <input type="text" id="login_email" placeholder="Email / username">
                         <div class="input_with_icon">
                             <input type="password" id="login_password" placeholder="Password">
                             <button type="button" id="toggle_password">👁️</button>
                         </div>
                         <p id="login_error"></p>
-
-                        <!-- i sign in with my normal button -->
                         <button id="signin_button" class="signin_button">Sign In</button>
                         <p><a href="#" id="forgot_link">Forgot password?</a></p>
-
-                        <!-- i put or in the middle of the line -->
                         <div class="divider">
                             <span class="divider_line"></span>
                             <span>OR</span>
                             <span class="divider_line"></span>
                         </div>
-
-                        <!-- i sign in with google here -->
                         <div id="google_button"></div>
                         <button id="login_button" class="login_button">
                             <img src="https://www.google.com/favicon.ico" alt="Google" width="18" height="18">
                             Sign In With Google
                         </button>
-
-                        <!-- i go to sign up if i dont have an account yet -->
                         <p>No account? <a href="#" id="signup_link">Sign up</a></p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- i show this when i click sign up -->
+        <!-- i show this when i click sign up now half and half like login -->
         <div id="signup_screen" class="screen">
-            <div class="signup_box">
-                <h1>Sign Up</h1>
-                <p>Create your DinnrBite account</p>
-
-                <!-- i type my username here -->
-                <div class="input_with_icon" id="username_box">
-                    <span class="icon">@</span>
-                    <input type="text" id="signup_username" placeholder="  Username">
-                    <span id="username_check"></span>
+            <div class="container">
+                <!-- i show pictures here on the left side -->
+                <div class="image_side">
+                    <img class="slide active" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200" alt="Restaurant 1">
+                    <img class="slide" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200" alt="Restaurant 2">
+                    <img class="slide" src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1200" alt="Restaurant 3">
                 </div>
-                <p id="username_status"></p>
-
-                <div class="input_with_icon" id="firstname_box">
-                    <input type="text" id="signup_first_name" placeholder="First Name">
-                    <span id="firstname_check"></span>
+                <div class="signup_side">
+                    <div class="signup_box">
+                        <h1>Sign Up</h1>
+                        <p>Create your DinnrBite account</p>
+                        <div class="input_with_icon" id="username_box">
+                            <span class="icon">@</span>
+                            <input type="text" id="signup_username" placeholder="  Username">
+                            <span id="username_check"></span>
+                        </div>
+                        <p id="username_status"></p>
+                        <div class="input_with_icon" id="firstname_box">
+                            <input type="text" id="signup_first_name" placeholder="First Name">
+                            <span id="firstname_check"></span>
+                        </div>
+                        <p id="firstname_status"></p>
+                        <div class="input_with_icon" id="lastname_box">
+                            <input type="text" id="signup_last_name" placeholder="Last Name">
+                            <span id="lastname_check"></span>
+                        </div>
+                        <p id="lastname_status"></p>
+                        <div class="input_with_icon" id="email_box">
+                            <input type="email" id="signup_email" placeholder="Email">
+                            <span id="email_check"></span>
+                        </div>
+                        <p id="email_status"></p>
+                        <div class="input_with_icon">
+                            <input type="password" id="signup_password" placeholder="Password">
+                            <button type="button" id="toggle_signup_password">👁️</button>
+                        </div>
+                        <label class="birthday_label">Gender:</label>
+                        <div class="gender_selection">
+                            <label class="gender_box">
+                                <input type="radio" id="male" name="gender" value="male">
+                                <span>Male</span>
+                            </label>
+                            <label class="gender_box">
+                                <input type="radio" id="female" name="gender" value="female">
+                                <span>Female</span>
+                            </label>
+                        </div>
+                        <div class="phone_row">
+                            <select id="signup_country_code">
+                                <option value="+1">+1 🇺🇸</option>
+                                <option value="+52">+52 🇲🇽</option>
+                                <option value="+44">+44 🇬🇧</option>
+                                <option value="+61">+61 🇦🇺</option>
+                                <option value="+91">+91 🇮🇳</option>
+                            </select>
+                            <input type="tel" id="signup_phone" placeholder="Phone Number">
+                        </div>
+                        <label for="signup_birthday" class="birthday_label">Day Of Birth:</label>
+                        <div class="input_with_icon" id="birthday_box">
+                            <input type="date" id="signup_birthday" name="signup_birthday">
+                            <span id="birthday_check"></span>
+                        </div>
+                        <p id="birthday_status"></p>
+                        <label for="signup_location" class="birthday_label">Location:</label>
+                        <div class="input_with_icon">
+                            <span class="icon">📍</span>
+                            <input type="text" id="signup_location" name="signup_location" placeholder="Start typing your address" autocomplete="off">
+                        </div>
+                        <div id="address_suggestions"></div>
+                        <p id="signup_error"></p>
+                        <button id="signup_button" class="signup_button">Create account</button>
+                        <div class="divider">
+                            <span class="divider_line"></span>
+                        </div>
+                        <p class="already_text">Have an account? <a href="#" id="login_link">Log in</a></p>
+                    </div>
                 </div>
-                <p id="firstname_status"></p>
-                <div class="input_with_icon" id="lastname_box">
-                    <input type="text" id="signup_last_name" placeholder="Last Name">
-                    <span id="lastname_check"></span>
-                </div>
-                <p id="lastname_status"></p>
-                <div class="input_with_icon" id="email_box">
-                    <input type="email" id="signup_email" placeholder="Email">
-                    <span id="email_check"></span>
-                </div>
-                <p id="email_status"></p>
-                <div class="input_with_icon">
-                    <input type="password" id="signup_password" placeholder="Password">
-                    <button type="button" id="toggle_signup_password">👁️</button>
-                </div>
-                <!-- i pick my gender here -->
-                <label class="birthday_label">Gender:</label>
-                <div class="gender_selection">
-                    <label class="gender_box">
-                        <input type="radio" id="male" name="gender" value="male">
-                        <span>Male</span>
-                    </label>
-                    <label class="gender_box">
-                        <input type="radio" id="female" name="gender" value="female">
-                        <span>Female</span>
-                    </label>
-                </div>
-                <div class="phone_row">
-                    <select id="signup_country_code">
-                        <option value="+1">+1 🇺🇸</option>
-                        <option value="+52">+52 🇲🇽</option>
-                        <option value="+44">+44 🇬🇧</option>
-                        <option value="+61">+61 🇦🇺</option>
-                        <option value="+91">+91 🇮🇳</option>
-                    </select>
-                    <input type="tel" id="signup_phone" placeholder="Phone Number">
-                </div>
-                <label for="signup_birthday" class="birthday_label">Day Of Birth:</label>
-                <div class="input_with_icon" id="birthday_box">
-                    <input type="date" id="signup_birthday" name="signup_birthday">
-                    <span id="birthday_check"></span>
-                </div>
-                <p id="birthday_status"></p>
-                <!-- i type my location here -->
-                <label for="signup_location" class="birthday_label">Location:</label>
-                <div class="input_with_icon">
-                    <span class="icon">📍</span>
-                    <input type="text" id="signup_location" name="signup_location" placeholder="Start typing your address" autocomplete="off">                </div>
-                <div id="address_suggestions"></div>
-
-                <button id="signup_button" class="signup_button">Create account</button>
-                <p id="signup_error"></p>
-
-                <!-- i put a line here -->
-                <div class="divider">
-                    <span class="divider_line"></span>
-                </div>
-
-                <p class="already_text">Have an account? <a href="#" id="login_link">Log in</a></p>
-
             </div>
         </div>
 
         <!-- i show this after i log in -->
         <div id="home_screen" class="screen">
+            <nav class="top_nav">
+                <span class="nav_logo">DinnrBite</span>
+                <div class="nav_middle">
+                    <button class="nav_link" id="nav_home">Home</button>
+                    <button class="nav_link" id="nav_favorites">Favorites</button>
+                    <button class="nav_link" id="nav_settings">Settings</button>
+                </div>
+                <div class="nav_right">
+                    <button class="profile_pic" id="profile_pic_btn">👤</button>
+                    <button id="logout_button">Logout</button>
+                </div>
+            </nav>
             <header>
-                <h2>Hello, <span id="user_name">user</span></h2>
-                <!-- i show my profile pic here -->
-                <div class="profile_pic">👤</div>
-                <button id="logout_button">Logout</button>
+                <h2>Welcome back, <span id="user_name">user</span></h2>
             </header>
-
-            <!-- i search for food and places here -->
             <div class="search_box">
-                <input type="text" id="search" placeholder="Restaurants? Search">
-                <input type="text" id="food_type" placeholder="Preferred food">
+                <input type="text" id="search" placeholder="Search">
+                <input type="text" id="food_type" placeholder="Cuisine">
                 <input type="text" id="location" placeholder="Location">
+                <button id="search_button" class="search_button">Search</button>
             </div>
-
-            <!-- i pick a random meal here when i cant decide -->
-            <div class="cant_decide">
+            <div class="filter_box">
+                <label>Rating</label>
+                <select id="filter_rating">
+                    <option value="0">Any rating</option>
+                    <option value="4.5">4.5 and up</option>
+                    <option value="4.0">4.0 and up</option>
+                </select>
+                <label class="filter_check"><input type="checkbox" id="filter_family"> Family friendly</label>
+                <label class="filter_check"><input type="checkbox" id="filter_wifi"> WiFi</label>
+                <label class="filter_check"><input type="checkbox" id="filter_wireless"> Wireless pay</label>
+                <label class="filter_check"><input type="checkbox" id="filter_reserve"> Reservations only</label>
+                <button id="clear_filters" class="blue_button">Clear filters</button>
+            </div>
+            <div class="cant_decide" id="cant_decide_section">
                 <h3>Can't decide?</h3>
-                <button id="cant_decide_button" class="cant_decide_button">Pick for us</button>
+                <button id="cant_decide_button" class="cant_decide_button">Try this</button>
                 <p id="pick_result"></p>
+                <div id="pick_card"></div>
+                <div id="pick_actions" class="pick_actions">
+                    <button id="pick_fav" class="fav_blue_button">Favorite</button>
+                    <button id="pick_skip" class="skip_red_button">Skip</button>
+                    <button id="pick_info" class="info_gray_button">Info</button>
+                    <button id="pick_close" class="info_gray_button">Close</button>
+                </div>
             </div>
-
-            <!-- i show my restaurant cards here -->
+            <div class="favorites_heading" id="favorites_heading">
+                <h3>Favorites</h3>
+                <p>These are the restaurants you saved.</p>
+            </div>
             <div class="cards">
-                <div class="card">
-                    <h3>Restaurant 1</h3>
-                    <p>Cuisine: Italian</p>
-                    <p>Distance: 2 miles</p>
-                    <button class="reserve_btn">RESERVE</button>
-                    <button class="call_btn">CALL</button>
+            </div>
+            <div class="page_box">
+                <button id="back_button" class="blue_button">Back</button>
+                <span id="page_text">Page 1 of 2</span>
+                <button id="next_button" class="blue_button">Next</button>
+            </div>
+            <footer class="footer">
+                <div class="footer_links">
+                    <button class="footer_link" id="footer_info">Info</button>
+                    <button class="footer_link" id="footer_about">About</button>
+                    <button class="footer_link" id="footer_contact">Contact</button>
                 </div>
-                <div class="card">
-                    <h3>Restaurant 2</h3>
-                    <p>Cuisine: Mexican</p>
-                    <p>Distance: 3 miles</p>
-                    <button class="reserve_btn">RESERVE</button>
-                    <button class="call_btn">CALL</button>
+                <p class="footer_bottom">© 2026 DinnrBite. Made in Greensboro, NC.</p>
+            </footer>
+            <div id="settings_popup" class="settings_popup">
+                <div class="settings_box">
+                    <h3>Settings</h3>
+                    <label class="settings_label">Name</label>
+                    <input type="text" id="settings_name_input" placeholder="Your name">
+                    <label class="settings_label">Change username</label>
+                    <input type="text" id="settings_username_input" placeholder="New username">
+                    <label class="settings_label">Change email</label>
+                    <input type="email" id="settings_email_input" placeholder="New email">
+                    <label class="settings_label">Change password</label>
+                    <input type="password" id="settings_password_input" placeholder="New password">
+                    <label class="settings_label">Change profile picture</label>
+                    <label for="profile_upload" class="blue_button">Choose file</label>
+                    <input type="file" id="profile_upload" accept="image/*" style="display: none;">
+                    <p id="settings_saved"></p>
+                    <button id="save_settings" class="blue_button">Save</button>
+                    <button id="close_settings" class="blue_button">Close</button>
                 </div>
-                <div class="card">
-                    <h3>Restaurant 3</h3>
-                    <p>Cuisine: Sushi</p>
-                    <p>Distance: 5 miles</p>
-                    <button class="reserve_btn">RESERVE</button>
-                    <button class="call_btn">CALL</button>
+            </div>
+            <div id="info_popup" class="settings_popup">
+                <div class="info_box">
+                    <img id="info_image" src="" alt="Restaurant">
+                    <h3 id="info_title">Info</h3>
+                    <p id="info_rating"></p>
+                    <p id="info_cuisine"></p>
+                    <p id="info_about"></p>
+                    <p id="info_address"></p>
+                    <p id="info_phone"></p>
+                    <a id="info_website" href="#" target="_blank">Website</a>
+                    <div class="info_buttons">
+                        <button id="info_directions" class="blue_button">Directions</button>
+                        <button id="info_call" class="blue_button">Call</button>
+                        <button id="close_info" class="blue_button">Close</button>
+                    </div>
                 </div>
             </div>
         </div>

@@ -1,4 +1,4 @@
-/* just resets everything so it looks the same everywhere */
+/* i reset everything so it looks the same everywhere */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -7,10 +7,10 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: linear-gradient(to bottom, aliceblue, lavender);
+    background: linear-gradient(135deg, aliceblue 0%, lavender 20%, lightblue 40%, powderblue 60%, lightsteelblue 80%, lavender 100%);
 }
 
-/* hide all the screens by default we only show one at a time */
+/* i hide all the screens by default and i only show one at a time */
 .screen {
     display: none;
 }
@@ -19,14 +19,14 @@ body {
     display: block;
 }
 
-/* splits the login page in half with a soft gradient behind everything */
+/* i split the login page in half with a soft gradient behind everything */
 .container {
     display: flex;
     height: 100vh;
-    background: linear-gradient(to right, aliceblue, lavender);
+    background: linear-gradient(135deg, aliceblue 0%, lavender 20%, lightblue 40%, powderblue 60%, lightsteelblue 80%, lavender 100%);
 }
 
-/* left side holds the pictures, exactly half the screen */
+/* i hold the pictures on the left side exactly half the screen */
 .image_side {
     flex: 0 0 50%;
     width: 50%;
@@ -34,7 +34,7 @@ body {
     overflow: hidden;
 }
 
-/* each picture stacked on top of each other */
+/* i stack each picture on top of each other */
 .slide {
     position: absolute;
     top: 0;
@@ -47,12 +47,12 @@ body {
     transition: opacity 5s ease-in-out;
 }
 
-/* only the one showing right now is visible */
+/* i only show the one picture right now */
 .slide.active {
     opacity: 1;
 }
 
-/* middle the login side, exactly half the screen */
+/* i hold the login on the right side exactly half the screen */
 .login_side {
     flex: 0 0 50%;
     width: 50%;
@@ -66,7 +66,20 @@ body {
     animation: fadeIn 1s ease-in;
 }
 
-/* this is the box around welcome to dinnrbite with a shadow that lifts it up */
+/* i hold the sign up on the right side exactly half the screen and i let it scroll because it is tall */
+.signup_side {
+    flex: 0 0 50%;
+    width: 50%;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px;
+    animation: fadeIn 1s ease-in;
+}
+
+/* i put a box around welcome to dinnrbite with a shadow that lifts it up */
 .welcome_box {
     background: white;
     padding: 48px;
@@ -82,12 +95,24 @@ body {
     justify-content: space-evenly;
 }
 
-/* the fade in itself starts see through then shows up */
+/* i fade in from see through to shown */
 @keyframes fadeIn {
     from {
         opacity: 0;
     }
     to {
+        opacity: 1;
+    }
+}
+
+/* i pop up my pick card with a little bounce */
+@keyframes popIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
         opacity: 1;
     }
 }
@@ -102,12 +127,12 @@ body {
     text-align: center;
 }
 
-/* this adds a little space above the no account line */
+/* i add a little space above the no account line */
 .login_side p:last-child {
     margin-top: 16px;
 }
 
-/* all the input boxes look the same */
+/* i make all the input boxes look the same */
 .login_side input {
     width: 100%;
     max-width: 380px;
@@ -138,7 +163,7 @@ body {
     font-size: 16px;
 }
 
-/* this makes the password box look exactly like the email box */
+/* i make the password box look exactly like the email box */
 .login_side .input_with_icon {
     width: 100%;
     max-width: 380px;
@@ -165,12 +190,89 @@ body {
     margin-left: 8px;
 }
 
+.input_with_icon #toggle_signup_password {
+    border: none;
+    background: white;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 0;
+    margin-left: 8px;
+}
+
 #login_error {
     color: red;
     margin-top: 8px;
 }
 
-/* all the big navy blue buttons */
+#signup_error {
+    color: red;
+    margin-top: 8px;
+}
+
+/* i turn the boxes green when they are valid */
+#username_box.valid,
+#firstname_box.valid,
+#lastname_box.valid,
+#email_box.valid,
+#birthday_box.valid {
+    border: 2px solid green;
+}
+
+#username_box.valid #username_check,
+#firstname_box.valid #firstname_check,
+#lastname_box.valid #lastname_check,
+#email_box.valid #email_check,
+#birthday_box.valid #birthday_check {
+    color: green;
+}
+
+/* i turn the boxes red when they are not valid */
+#username_box.invalid,
+#firstname_box.invalid,
+#lastname_box.invalid,
+#email_box.invalid,
+#birthday_box.invalid {
+    border: 2px solid red;
+}
+
+#username_box.invalid #username_check,
+#firstname_box.invalid #firstname_check,
+#lastname_box.invalid #lastname_check,
+#email_box.invalid #email_check,
+#birthday_box.invalid #birthday_check {
+    color: red;
+}
+
+#username_status,
+#firstname_status,
+#lastname_status,
+#email_status,
+#birthday_status {
+    color: gray;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+#address_suggestions {
+    width: 100%;
+    max-width: 380px;
+    background: white;
+    border-radius: 12px;
+    text-align: left;
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 4px 12px lightgray;
+}
+
+#address_suggestions div {
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid lightgray;
+    white-space: normal;
+    word-wrap: break-word;
+}
+
+/* i make all the big navy blue buttons */
 .login_button {
     width: 100%;
     max-width: 380px;
@@ -212,16 +314,83 @@ body {
     margin-top: 12px;
 }
 
+/* i keep try this navy and bold but when i hover it the border turns blue and red */
 .cant_decide_button {
     width: 100%;
     max-width: 380px;
     padding: 12px;
-    font-size: 16px;
+    font-size: 18px;
+    font-weight: bold;
+    border: 3px solid transparent;
+    border-radius: 12px;
+    background: navy;
+    color: white;
+    cursor: pointer;
+}
+
+.cant_decide_button:hover {
+    border: 3px solid transparent;
+    background: linear-gradient(navy, navy) padding-box, linear-gradient(to right, blue, red) border-box;
+}
+
+.search_button {
+    padding: 12px 24px;
     border: none;
     border-radius: 12px;
     background: navy;
     color: white;
     cursor: pointer;
+    font-size: 16px;
+}
+
+/* i make every popup button blue like the search button */
+.blue_button {
+    display: inline-block;
+    padding: 12px 24px;
+    margin: 8px 4px 0 4px;
+    border: none;
+    border-radius: 12px;
+    background: navy;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    text-align: center;
+}
+
+.fav_blue_button {
+    padding: 12px 24px;
+    margin: 8px 4px 0 4px;
+    border: none;
+    border-radius: 12px;
+    background: blue;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.skip_red_button {
+    padding: 12px 24px;
+    margin: 8px 4px 0 4px;
+    border: none;
+    border-radius: 12px;
+    background: red;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.info_gray_button {
+    padding: 12px 24px;
+    margin: 8px 4px 0 4px;
+    border: none;
+    border-radius: 12px;
+    background: gray;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
 }
 
 .login_side a {
@@ -236,7 +405,7 @@ body {
     text-decoration: none;
 }
 
-/* that or line in the middle */
+/* i put or in the middle of the line */
 .divider {
     display: flex;
     align-items: center;
@@ -253,12 +422,12 @@ body {
     background: black;
 }
 
-/* sign up box just a white card in the middle with a light shadow */
+/* i make the sign up box a white card on the right half with a light shadow */
 .signup_box {
-    max-width: 400px;
-    margin: 60px auto;
+    width: 100%;
+    max-width: 440px;
     background: white;
-    padding: 40px;
+    padding: 32px;
     border-radius: 24px;
     text-align: center;
     box-shadow: 0 8px 24px gray;
@@ -272,7 +441,7 @@ body {
     color: gray;
     margin-bottom: 20px;
 }
-/* gender row is the same width as the other boxes */
+
 .gender_selection {
     display: flex;
     gap: 10px;
@@ -281,7 +450,6 @@ body {
     margin-bottom: 12px;
 }
 
-/* each gender box matches the other input boxes */
 .gender_box {
     flex: 1;
     height: 48px;
@@ -296,17 +464,16 @@ body {
     cursor: pointer;
 }
 
-/* hide the little circle inside the box */
 .gender_box input {
     display: none;
 }
 
-/* when you click a box it turns blue */
 .gender_box:has(input:checked) {
     border-color: navy;
     background: navy;
     color: white;
 }
+
 .birthday_label {
     display: block;
     width: 100%;
@@ -370,12 +537,40 @@ body {
     font-size: 16px;
 }
 
-/* top of the home page hello on the left pic on the right */
-header {
+/* i make the top nav bar with my logo on the left my links in the middle and my pic on the right */
+.top_nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 30px;
+    background: white;
+    padding: 16px 32px;
+    box-shadow: 0 4px 12px lightgray;
+}
+
+.nav_logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: navy;
+}
+
+.nav_middle {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav_link {
+    border: none;
+    background: white;
+    font-size: 16px;
+    cursor: pointer;
+    color: navy;
+}
+
+.nav_right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
 }
 
 .profile_pic {
@@ -388,43 +583,254 @@ header {
     justify-content: center;
     align-items: center;
     font-size: 20px;
+    border: none;
+    cursor: pointer;
+    overflow: hidden;
 }
 
+.profile_pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#logout_button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 12px;
+    background: red;
+    color: white;
+    cursor: pointer;
+}
+
+/* i move welcome back in from the wall with padding on the left */
+header {
+    padding: 32px 32px 8px 32px;
+}
+
+header h2 {
+    font-size: 32px;
+}
+
+/* i move the search boxes to the middle */
 .search_box {
     display: flex;
+    justify-content: center;
     gap: 10px;
-    margin-bottom: 30px;
+    margin-top: 24px;
+    margin-bottom: 12px;
+    padding: 0 32px;
 }
 
-.cant_decide {
-    background: white;
-    padding: 20px;
-    border-radius: 24px;
-    margin-bottom: 30px;
-    text-align: center;
-    box-shadow: 0 4px 12px lightgray;
-}
-
-.cards {
+/* i put my filters in the middle under search */
+.filter_box {
     display: flex;
-    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 0 32px;
+    margin-bottom: 12px;
 }
 
-.card {
-    flex: 1;
+.filter_box select {
+    padding: 10px;
+    border: 1px solid lightgray;
+    border-radius: 12px;
+    font-size: 16px;
     background: white;
-    padding: 20px;
+}
+
+.filter_check {
+    background: white;
+    padding: 10px 12px;
+    border: 1px solid lightgray;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+/* i removed the white box here so cant decide has no border around it */
+.cant_decide {
+    padding: 16px 32px 32px 32px;
+    text-align: center;
+}
+
+.cant_decide h3 {
+    margin-bottom: 16px;
+}
+
+#pick_result {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+#pick_card {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-start;
+    padding-left: 32px;
+}
+
+.pick_actions {
+    display: none;
+    justify-content: flex-start;
+    padding-left: 32px;
+    margin-top: 12px;
+}
+
+.pick_actions.active {
+    display: flex;
+}
+
+/* i show favorites as a heading when i am on the favorites view */
+.favorites_heading {
+    display: none;
+    padding: 16px 32px 8px 32px;
+    text-align: center;
+}
+
+.favorites_heading.active {
+    display: block;
+}
+
+.favorites_heading h3 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.favorites_heading p {
+    color: gray;
+}
+
+/* i make the pick card simple so it always shows */
+.pick_card_item {
+    width: 100%;
+    max-width: 380px;
+    background: white;
     border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px gray;
+    text-align: left;
+    animation: popIn 0.3s ease-in-out;
+}
+
+.pick_card_item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.pick_card_body {
+    padding: 20px;
+}
+
+.pick_card_body h3 {
+    margin-bottom: 6px;
+}
+
+.pick_card_body p {
+    color: gray;
+    margin-bottom: 6px;
+}
+
+/* i show 4 cards on top and 4 on the bottom */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 0 32px 32px 32px;
+    perspective: 1000px;
+}
+
+/* i go back to the glass card the image covers the whole card and the glass body is on the bottom */
+.card {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
     box-shadow: 0 4px 12px lightgray;
+    height: 380px;
+    cursor: pointer;
+    transform: rotateX(var(--rotate-x, 0deg)) rotateY(var(--rotate-y, 0deg));
+    transition: transform 0.1s ease-out, box-shadow 0.2s ease-in-out;
+    transform-style: preserve-3d;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.35), transparent 60%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.card img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* i make the name and info glass so you can see the image through it */
+.card_body {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    text-shadow: 0 1px 4px black;
+}
+
+.card_details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-in-out;
+}
+
+.card:hover .card_details {
+    max-height: 220px;
 }
 
 .card h3 {
-    margin-bottom: 10px;
+    margin-bottom: 6px;
 }
 
 .card p {
-    color: gray;
     margin-bottom: 6px;
+    color: white;
+}
+
+.rating {
+    color: gold;
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.fav_btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 3;
+    border: none;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    cursor: pointer;
 }
 
 .reserve_btn {
@@ -448,120 +854,164 @@ header {
     background: lightgray;
 }
 
-/* i turn the username box green when the name is free */
-#username_box.valid {
-    border: 2px solid green;
-}
-
-#username_box.valid #username_check {
-    color: green;
-}
-
-/* i turn the username box red when the name is taken */
-#username_box.invalid {
-    border: 2px solid red;
-}
-
-#username_box.invalid #username_check {
-    color: red;
-}
-
-#username_status {
-    color: gray;
-    font-size: 14px;
-    margin-top: 4px;
-}
-
-#address_suggestions {
-    width: 100%;
-    max-width: 380px;
-    background: white;
+.directions_btn {
+    padding: 10px 16px;
+    margin-top: 12px;
+    margin-right: 8px;
     border-radius: 12px;
-    text-align: left;
-    position: relative;
-    z-index: 10;
-    box-shadow: 0 4px 12px lightgray;
-}
-
-#address_suggestions div {
-    padding: 10px;
     cursor: pointer;
-    border-bottom: 1px solid lightgray;
-    white-space: normal;
-    word-wrap: break-word;
+    background: white;
+    border: 1px solid navy;
+    color: navy;
 }
 
-/* i turn the birthday box green when the age is 18 or older */
-#birthday_box.valid {
-    border: 2px solid green;
-}
-
-#birthday_box.valid #birthday_check {
-    color: green;
-}
-
-/* i turn the birthday box red when the age is under 18 */
-#birthday_box.invalid {
-    border: 2px solid red;
-}
-
-#birthday_box.invalid #birthday_check {
-    color: red;
-}
-
-#birthday_status {
+.info_btn {
+    padding: 10px 16px;
+    margin-top: 12px;
+    margin-right: 8px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: white;
+    border: 1px solid gray;
     color: gray;
-    font-size: 14px;
-    margin-top: 4px;
 }
 
-.input_with_icon #toggle_signup_password {
+/* i put back and next in the middle under the cards */
+.page_box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    padding: 0 32px 32px 32px;
+}
+
+#page_text {
+    font-weight: bold;
+}
+
+/* i make the footer horizontal with info about and contact side by side */
+.footer {
+    background: white;
+    padding: 24px 32px;
+    box-shadow: 0 -4px 12px lightgray;
+}
+
+.footer_links {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+}
+
+.footer_link {
     border: none;
     background: white;
+    color: navy;
     cursor: pointer;
-    font-size: 18px;
-    padding: 0;
-    margin-left: 8px;
+    font-size: 16px;
 }
 
-#signup_error {
-    color: red;
-    margin-top: 8px;
-}
-/* i turn the name and email boxes green when they are valid */
-#firstname_box.valid,
-#lastname_box.valid,
-#email_box.valid {
-    border: 2px solid green;
-}
-
-#firstname_box.valid #firstname_check,
-#lastname_box.valid #lastname_check,
-#email_box.valid #email_check {
-    color: green;
-}
-
-/* i turn the name and email boxes red when they are not valid */
-#firstname_box.invalid,
-#lastname_box.invalid,
-#email_box.invalid {
-    border: 2px solid red;
-}
-
-#firstname_box.invalid #firstname_check,
-#lastname_box.invalid #lastname_check,
-#email_box.invalid #email_check {
-    color: red;
-}
-
-#firstname_status,
-#lastname_status,
-#email_status {
+.footer_bottom {
+    text-align: center;
     color: gray;
-    font-size: 14px;
-    margin-top: 4px;
+    margin-top: 16px;
 }
-/* on a phone stack everything instead of side by side */
+
+/* i make settings and info pop up in the middle of the screen */
+.settings_popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.settings_popup.active {
+    display: flex;
+}
+
+/* i make settings brighter and neater with white and light blue */
+.settings_box {
+    max-width: 440px;
+    width: 90%;
+    background: linear-gradient(135deg, white, aliceblue);
+    padding: 32px;
+    border-radius: 24px;
+    text-align: left;
+    box-shadow: 0 8px 24px gray;
+}
+
+.settings_box h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.settings_label {
+    display: block;
+    margin: 12px 0 6px 0;
+    color: gray;
+}
+
+.settings_box input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid lightgray;
+    border-radius: 12px;
+    font-size: 16px;
+    background: white;
+}
+
+#settings_saved {
+    color: green;
+    margin-top: 12px;
+    text-align: center;
+}
+
+.info_box {
+    max-width: 480px;
+    width: 90%;
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 8px 24px gray;
+    animation: popIn 0.3s ease-in-out;
+}
+
+.info_box img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.info_box h3 {
+    margin: 20px 0 8px 0;
+    font-size: 24px;
+}
+
+.info_box p {
+    color: gray;
+    margin: 6px 20px;
+}
+
+.info_box a {
+    display: inline-block;
+    margin: 12px 0;
+    color: navy;
+}
+
+.info_buttons {
+    padding: 0 20px 24px 20px;
+}
+
+/* i stack everything on a phone instead of side by side */
 @media (max-width: 768px) {
     .container {
         flex-direction: column;
@@ -570,7 +1020,7 @@ header {
         flex-direction: column;
     }
     .cards {
-        flex-direction: column;
+        grid-template-columns: 1fr;
     }
     .slide {
         border-radius: 0;
