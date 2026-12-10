@@ -7,7 +7,7 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: whitesmoke;
+    background: linear-gradient(to bottom, aliceblue, lavender);
 }
 
 /* hide all the screens by default we only show one at a time */
@@ -19,16 +19,17 @@ body {
     display: block;
 }
 
-/* splits the login page in half white behind everything */
+/* splits the login page in half with a soft gradient behind everything */
 .container {
     display: flex;
     height: 100vh;
-    background: white;
+    background: linear-gradient(to right, aliceblue, lavender);
 }
 
-/* left side holds the pictures */
+/* left side holds the pictures, exactly half the screen */
 .image_side {
-    flex: 1;
+    flex: 0 0 50%;
+    width: 50%;
     position: relative;
     overflow: hidden;
 }
@@ -51,19 +52,34 @@ body {
     opacity: 1;
 }
 
-/* middle the login box */
+/* middle the login side, exactly half the screen */
 .login_side {
-    flex: 1;
+    flex: 0 0 50%;
+    width: 50%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    height: 100vh;
+    text-align: center;
     padding: 40px;
-    background: white;
-    border-radius: 24px;
-    margin: 40px;
-    /* border: 1px solid lightgray; */
     animation: fadeIn 1s ease-in;
+}
+
+/* this is the box around welcome to dinnrbite with a shadow that lifts it up */
+.welcome_box {
+    background: white;
+    padding: 48px;
+    border-radius: 24px;
+    border: 1px solid lightgray;
+    box-shadow: 0 8px 24px gray;
+    width: 100%;
+    max-width: 520px;
+    height: 85vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
 }
 
 /* the fade in itself starts see through then shows up */
@@ -84,6 +100,11 @@ body {
     color: gray;
     margin-bottom: 20px;
     text-align: center;
+}
+
+/* this adds a little space above the no account line */
+.login_side p:last-child {
+    margin-top: 16px;
 }
 
 /* all the input boxes look the same */
@@ -117,7 +138,39 @@ body {
     font-size: 16px;
 }
 
-/* all the big blue buttons */
+/* this makes the password box look exactly like the email box */
+.login_side .input_with_icon {
+    width: 100%;
+    max-width: 380px;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid lightgray;
+    border-radius: 12px;
+    background: white;
+}
+
+.login_side .input_with_icon input {
+    border: none;
+    padding: 0;
+    margin: 0;
+    font-size: 16px;
+}
+
+.input_with_icon #toggle_password {
+    border: none;
+    background: white;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 0;
+    margin-left: 8px;
+}
+
+#login_error {
+    color: red;
+    margin-top: 8px;
+}
+
+/* all the big navy blue buttons */
 .login_button {
     width: 100%;
     max-width: 380px;
@@ -125,9 +178,13 @@ body {
     font-size: 16px;
     border: none;
     border-radius: 12px;
-    background: blue;
+    background: navy;
     color: white;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
 }
 
 .signin_button {
@@ -137,7 +194,7 @@ body {
     font-size: 16px;
     border: none;
     border-radius: 12px;
-    background: blue;
+    background: navy;
     color: white;
     cursor: pointer;
 }
@@ -149,7 +206,7 @@ body {
     font-size: 16px;
     border: none;
     border-radius: 12px;
-    background: blue;
+    background: navy;
     color: white;
     cursor: pointer;
     margin-top: 12px;
@@ -162,20 +219,20 @@ body {
     font-size: 16px;
     border: none;
     border-radius: 12px;
-    background: blue;
+    background: navy;
     color: white;
     cursor: pointer;
 }
 
 .login_side a {
     margin-top: 16px;
-    color: blue;
+    color: navy;
     text-decoration: none;
 }
 
 .signup_box a {
     margin-top: 16px;
-    color: blue;
+    color: navy;
     text-decoration: none;
 }
 
@@ -196,7 +253,7 @@ body {
     background: black;
 }
 
-/* sign up box just a white card in the middle */
+/* sign up box just a white card in the middle with a light shadow */
 .signup_box {
     max-width: 400px;
     margin: 60px auto;
@@ -204,6 +261,7 @@ body {
     padding: 40px;
     border-radius: 24px;
     text-align: center;
+    box-shadow: 0 8px 24px gray;
 }
 
 .signup_box h1 {
@@ -245,8 +303,8 @@ body {
 
 /* when you click a box it turns blue */
 .gender_box:has(input:checked) {
-    border-color: blue;
-    background: blue;
+    border-color: navy;
+    background: navy;
     color: white;
 }
 .birthday_label {
@@ -278,15 +336,6 @@ body {
 .phone_row input {
     flex: 1;
     height: 48px;
-}
-
-.birthday_label {
-    display: block;
-    width: 100%;
-    max-width: 380px;
-    text-align: left;
-    margin-bottom: 6px;
-    color: gray;
 }
 
 .already_text {
@@ -333,7 +382,7 @@ header {
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: blue;
+    background: navy;
     color: white;
     display: flex;
     justify-content: center;
@@ -353,6 +402,7 @@ header {
     border-radius: 24px;
     margin-bottom: 30px;
     text-align: center;
+    box-shadow: 0 4px 12px lightgray;
 }
 
 .cards {
@@ -365,6 +415,7 @@ header {
     background: white;
     padding: 20px;
     border-radius: 24px;
+    box-shadow: 0 4px 12px lightgray;
 }
 
 .card h3 {
@@ -383,7 +434,7 @@ header {
     border: none;
     border-radius: 12px;
     cursor: pointer;
-    background: blue;
+    background: navy;
     color: white;
 }
 
@@ -395,6 +446,44 @@ header {
     border-radius: 12px;
     cursor: pointer;
     background: lightgray;
+}
+
+/* i turn the username box green when the name is free */
+#username_box.valid {
+    border: 2px solid green;
+}
+
+#username_box.valid #username_check {
+    color: green;
+}
+
+/* i turn the username box red when the name is taken */
+#username_box.invalid {
+    border: 2px solid red;
+}
+
+#username_box.invalid #username_check {
+    color: red;
+}
+
+#username_status {
+    color: gray;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+#address_suggestions {
+    width: 100%;
+    max-width: 380px;
+    background: white;
+    border-radius: 12px;
+    text-align: left;
+}
+
+#address_suggestions div {
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid lightgray;
 }
 
 /* on a phone stack everything instead of side by side */
