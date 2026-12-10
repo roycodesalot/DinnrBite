@@ -478,14 +478,89 @@ header {
     background: white;
     border-radius: 12px;
     text-align: left;
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 4px 12px lightgray;
 }
 
 #address_suggestions div {
     padding: 10px;
     cursor: pointer;
     border-bottom: 1px solid lightgray;
+    white-space: normal;
+    word-wrap: break-word;
 }
 
+/* i turn the birthday box green when the age is 18 or older */
+#birthday_box.valid {
+    border: 2px solid green;
+}
+
+#birthday_box.valid #birthday_check {
+    color: green;
+}
+
+/* i turn the birthday box red when the age is under 18 */
+#birthday_box.invalid {
+    border: 2px solid red;
+}
+
+#birthday_box.invalid #birthday_check {
+    color: red;
+}
+
+#birthday_status {
+    color: gray;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.input_with_icon #toggle_signup_password {
+    border: none;
+    background: white;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 0;
+    margin-left: 8px;
+}
+
+#signup_error {
+    color: red;
+    margin-top: 8px;
+}
+/* i turn the name and email boxes green when they are valid */
+#firstname_box.valid,
+#lastname_box.valid,
+#email_box.valid {
+    border: 2px solid green;
+}
+
+#firstname_box.valid #firstname_check,
+#lastname_box.valid #lastname_check,
+#email_box.valid #email_check {
+    color: green;
+}
+
+/* i turn the name and email boxes red when they are not valid */
+#firstname_box.invalid,
+#lastname_box.invalid,
+#email_box.invalid {
+    border: 2px solid red;
+}
+
+#firstname_box.invalid #firstname_check,
+#lastname_box.invalid #lastname_check,
+#email_box.invalid #email_check {
+    color: red;
+}
+
+#firstname_status,
+#lastname_status,
+#email_status {
+    color: gray;
+    font-size: 14px;
+    margin-top: 4px;
+}
 /* on a phone stack everything instead of side by side */
 @media (max-width: 768px) {
     .container {

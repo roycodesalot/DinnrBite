@@ -4,23 +4,23 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>DinnrBite</title>
-        <!-- this pulls in our styles keeps the html clean -->
+        <!-- i pull in my styles so my html stays clean -->
         <link rel="stylesheet" href="style.css">
-        <script src="https://accounts.google.com/gsi/client" async></script>
+        <script src="https://accounts.google.com/gsi/client"></script>
     </head>
     <body>
 
-        <!-- this is the first thing people see the login screen -->
+        <!-- i show this first this is the login screen -->
         <div id="login_screen" class="screen active">
             <div class="container">
-                <!-- left side, just the pictures that keep changing -->
+                <!-- i show pictures here on the left side -->
                 <div class="image_side">
                     <img class="slide active" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200" alt="Restaurant 1">
                     <img class="slide" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200" alt="Restaurant 2">
                     <img class="slide" src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1200" alt="Restaurant 3">
                 </div>
 
-                <!-- middle, where you actually log in -->
+                <!-- i log in here on the right side -->
                 <div class="login_side">
                     <div
                         id="g_id_onload"
@@ -32,51 +32,46 @@
                         <h1>Welcome to DinnrBite</h1>
                         <p>Can't decide where to eat?</p>
 
-                        <!-- your email and password go here -->
+                        <!-- i type my email and password here -->
                         <input type="text" id="login_email" placeholder="Email / username">
                         <div class="input_with_icon">
                             <input type="password" id="login_password" placeholder="Password">
                             <button type="button" id="toggle_password">👁️</button>
-                            
                         </div>
-                        <p><a href="#" id="forgot_link">Forgot password?</a></p>
                         <p id="login_error"></p>
-                        
 
-                        <!-- normal sign in button -->
-                         
+                        <!-- i sign in with my normal button -->
                         <button id="signin_button" class="signin_button">Sign In</button>
-                        
-                        
+                        <p><a href="#" id="forgot_link">Forgot password?</a></p>
 
-                        <!-- that little line with OR in the middle -->
+                        <!-- i put or in the middle of the line -->
                         <div class="divider">
                             <span class="divider_line"></span>
                             <span>OR</span>
                             <span class="divider_line"></span>
                         </div>
 
-                        <!-- google button separate from the normal one -->
+                        <!-- i sign in with google here -->
+                        <div id="google_button"></div>
                         <button id="login_button" class="login_button">
                             <img src="https://www.google.com/favicon.ico" alt="Google" width="18" height="18">
                             Sign In With Google
                         </button>
 
-                        <!-- if you don't have an account yet this takes you to sign up -->
+                        <!-- i go to sign up if i dont have an account yet -->
                         <p>No account? <a href="#" id="signup_link">Sign up</a></p>
-                
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- sign up screen hidden until you click sign up -->
+        <!-- i show this when i click sign up -->
         <div id="signup_screen" class="screen">
             <div class="signup_box">
                 <h1>Sign Up</h1>
                 <p>Create your DinnrBite account</p>
 
-                <!-- all the stuff we need from a new user -->
+                <!-- i type my username here -->
                 <div class="input_with_icon" id="username_box">
                     <span class="icon">@</span>
                     <input type="text" id="signup_username" placeholder="  Username">
@@ -84,11 +79,26 @@
                 </div>
                 <p id="username_status"></p>
 
-                <input type="text" id="signup_first_name" placeholder="First Name">
-                <input type="text" id="signup_last_name" placeholder="Last Name">
-                <input type="email" id="signup_email" placeholder="Email">
-                <input type="password" id="signup_password" placeholder="Password">
-                <!-- gender with a label above it just like birthday -->
+                <div class="input_with_icon" id="firstname_box">
+                    <input type="text" id="signup_first_name" placeholder="First Name">
+                    <span id="firstname_check"></span>
+                </div>
+                <p id="firstname_status"></p>
+                <div class="input_with_icon" id="lastname_box">
+                    <input type="text" id="signup_last_name" placeholder="Last Name">
+                    <span id="lastname_check"></span>
+                </div>
+                <p id="lastname_status"></p>
+                <div class="input_with_icon" id="email_box">
+                    <input type="email" id="signup_email" placeholder="Email">
+                    <span id="email_check"></span>
+                </div>
+                <p id="email_status"></p>
+                <div class="input_with_icon">
+                    <input type="password" id="signup_password" placeholder="Password">
+                    <button type="button" id="toggle_signup_password">👁️</button>
+                </div>
+                <!-- i pick my gender here -->
                 <label class="birthday_label">Gender:</label>
                 <div class="gender_selection">
                     <label class="gender_box">
@@ -111,18 +121,22 @@
                     <input type="tel" id="signup_phone" placeholder="Phone Number">
                 </div>
                 <label for="signup_birthday" class="birthday_label">Day Of Birth:</label>
-                <input type="date" id="signup_birthday" name="signup_birthday">
-                <!-- location with a label above it just like birthday -->
+                <div class="input_with_icon" id="birthday_box">
+                    <input type="date" id="signup_birthday" name="signup_birthday">
+                    <span id="birthday_check"></span>
+                </div>
+                <p id="birthday_status"></p>
+                <!-- i type my location here -->
                 <label for="signup_location" class="birthday_label">Location:</label>
                 <div class="input_with_icon">
                     <span class="icon">📍</span>
-                    <input type="text" id="signup_location" name="signup_location" placeholder="Start typing your address">
-                </div>
+                    <input type="text" id="signup_location" name="signup_location" placeholder="Start typing your address" autocomplete="off">                </div>
                 <div id="address_suggestions"></div>
 
                 <button id="signup_button" class="signup_button">Create account</button>
+                <p id="signup_error"></p>
 
-                <!-- that little line with OR in the middle -->
+                <!-- i put a line here -->
                 <div class="divider">
                     <span class="divider_line"></span>
                 </div>
@@ -132,30 +146,30 @@
             </div>
         </div>
 
-        <!-- home screen this is after you log in -->
+        <!-- i show this after i log in -->
         <div id="home_screen" class="screen">
             <header>
                 <h2>Hello, <span id="user_name">user</span></h2>
-                <!-- little circle for your profile pic -->
+                <!-- i show my profile pic here -->
                 <div class="profile_pic">👤</div>
                 <button id="logout_button">Logout</button>
             </header>
 
-            <!-- search stuff what kind of food and where -->
+            <!-- i search for food and places here -->
             <div class="search_box">
                 <input type="text" id="search" placeholder="Restaurants? Search">
                 <input type="text" id="food_type" placeholder="Preferred food">
                 <input type="text" id="location" placeholder="Location">
             </div>
 
-            <!-- the fun part when you just can't pick -->
+            <!-- i pick a random meal here when i cant decide -->
             <div class="cant_decide">
                 <h3>Can't decide?</h3>
                 <button id="cant_decide_button" class="cant_decide_button">Pick for us</button>
                 <p id="pick_result"></p>
             </div>
 
-            <!-- the restaurant cards, 3 for now -->
+            <!-- i show my restaurant cards here -->
             <div class="cards">
                 <div class="card">
                     <h3>Restaurant 1</h3>
@@ -181,7 +195,7 @@
             </div>
         </div>
 
-        <!-- this makes the buttons actually do stuff -->
+        <!-- i load my script here so my buttons work -->
         <script src="script.js"></script>
     </body>
 </html>
