@@ -1011,6 +1011,95 @@ header h2 {
     padding: 0 20px 24px 20px;
 }
 
+/* i make it fit on a tablet */
+@media (max-width: 900px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .image_side {
+        flex: 0 0 40%;
+        width: 40%;
+    }
+    .login_side {
+        flex: 0 0 60%;
+        width: 60%;
+    }
+    .signup_side {
+        flex: 0 0 60%;
+        width: 60%;
+    }
+    .welcome_box {
+        max-width: 420px;
+        height: auto;
+        padding: 32px;
+    }
+    .search_box {
+        flex-wrap: wrap;
+    }
+}
+
+/* i make it fit on a phone */
+@media (max-width: 600px) {
+    .container {
+        flex-direction: column;
+    }
+    .image_side {
+        display: none;
+    }
+    .login_side {
+        flex: 0 0 100%;
+        width: 100%;
+        height: auto;
+        padding: 24px;
+    }
+    .signup_side {
+        flex: 0 0 100%;
+        width: 100%;
+        height: auto;
+        padding: 24px;
+    }
+    .welcome_box {
+        max-width: 100%;
+        height: auto;
+        padding: 24px;
+    }
+    .signup_box {
+        max-width: 100%;
+    }
+    .cards {
+        grid-template-columns: 1fr;
+    }
+    .card {
+        height: 340px;
+    }
+    .search_box {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .search_box input {
+        width: 100%;
+        max-width: 100%;
+    }
+    #search_button {
+        width: 100%;
+    }
+    .filter_box {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .top_nav {
+        flex-wrap: wrap;
+    }
+    .nav_middle {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+    .cant_decide_button {
+        width: 90%;
+    }
+}
+
 /* i stack everything on a phone instead of side by side */
 @media (max-width: 768px) {
     .container {

@@ -183,6 +183,9 @@ let currentPage = 1;
 // i show 8 cards per page
 const pageSize = 8;
 
+// i hold the restaurant i am showing in info right now
+let currentInfoRestaurant = null;
+
 // i show only my favorites when i click favorites in the nav
 document.getElementById("nav_favorites").addEventListener("click", function() {
     currentView = "favorites";
@@ -208,6 +211,7 @@ document.getElementById("nav_settings").addEventListener("click", function() {
 
 // i open info from the footer when i click info there
 document.getElementById("footer_info").addEventListener("click", function() {
+    currentInfoRestaurant = null;
     document.getElementById("info_title").textContent = "About DinnrBite";
     document.getElementById("info_about").textContent = "DinnrBite helps couples pick a restaurant in Greensboro NC. Search by cuisine and location, pick a random one, or save your favorites.";
     document.getElementById("info_address").textContent = "Greensboro, NC";
@@ -227,8 +231,31 @@ document.getElementById("footer_contact").addEventListener("click", function() {
     alert("Contact DinnrBite at royraguilar0504@gmail.com");
 });
 
-// i hold my real greensboro restaurants with real addresses and real phone numbers
-const realRestaurants = [
+// i hold my restaurants from neon now not hard coded
+let realRestaurants = [];
+
+// i hold meals by name so try this still works instantly
+const mealsByName = {
+    "Print Works Bistro": ["Grilled Salmon", "Steak Frites", "Chicken Piccata"],
+    "Lucky 32 Southern Kitchen": ["Fried Chicken", "Shrimp and Grits", "Meatloaf"],
+    "Green Valley Grill": ["Grilled Salmon", "Caesar Salad", "Ribeye Steak"],
+    "1618 West": ["Seared Scallops", "Duck Breast", "Seasonal Salad"],
+    "Dame's Chicken & Waffles": ["Chicken and Waffles", "Fried Chicken Tenders", "Mac and Cheese"],
+    "Crafted - The Art of the Taco": ["Beef and Broccoli Tacos", "Chicken Tacos", "Fish Tacos"],
+    "Machete": ["Stuffed Bell Peppers with Quinoa and Black Beans", "Beef Tacos", "Chicken Enchiladas"],
+    "Chez Genese": ["Croque Monsieur", "French Onion Soup", "Quiche Lorraine"],
+    "Natty Greene's Pub and Brewing Co": ["Brewery Burger", "Fish and Chips", "Chicken Wings"],
+    "Hops Burger Bar": ["Classic Burger", "Bacon Cheeseburger", "Sweet Potato Fries"],
+    "Stamey's Barbecue": ["Chopped Barbecue Plate", "Barbecue Sandwich", "Hush Puppies"],
+    "Elm Street Grill": ["Grilled Chicken Sandwich", "Pancakes", "Club Sandwich"],
+    "Osteria": ["Spaghetti Bolognese", "Margherita Pizza", "Chicken Alfredo"],
+    "Sushi Republic": ["California Roll", "Salmon Sushi", "Chicken Teriyaki"],
+    "Taqueria El Azteca": ["Al Pastor Tacos", "Chicken Burrito", "Quesadilla"],
+    "La Bamba Mexican and Spanish Restaurant": ["Chicken Fajitas", "Beef Enchiladas", "Chips and Guacamole"]
+};
+
+// i hold a local copy just in case neon is slow in class
+const localRestaurants = [
     { name: "Print Works Bistro", cuisine: "American", area: "American", rating: 4.5, distance_miles: 6, address: "702 Green Valley Rd, Greensboro, NC 27408", lat: 36.0936, lng: -79.8245, phone: "3363790699", website: "https://www.printworksbistro.com", about: "A cozy bistro in the Proximity Hotel with fresh American food and a calm date night feel.", has_reservations: true, family_friendly: true, wifi: true, wireless_pay: true, open_now: "Open now 11am to 10pm", image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800", meals: ["Grilled Salmon", "Steak Frites", "Chicken Piccata"] },
     { name: "Lucky 32 Southern Kitchen", cuisine: "Southern", area: "American", rating: 4.6, distance_miles: 7, address: "1421 Westover Terrace, Greensboro, NC 27408", lat: 36.1050, lng: -79.8220, phone: "3363700707", website: "https://www.lucky32.com", about: "Southern comfort food with local ingredients and a warm family feel.", has_reservations: true, family_friendly: true, wifi: true, wireless_pay: true, open_now: "Open now 11am to 9pm", image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800", meals: ["Fried Chicken", "Shrimp and Grits", "Meatloaf"] },
     { name: "Green Valley Grill", cuisine: "American", area: "American", rating: 4.4, distance_miles: 6, address: "622 Green Valley Rd, Greensboro, NC 27408", lat: 36.0950, lng: -79.8200, phone: "3368542012", website: "https://www.greenvalleygrill.com", about: "A bright modern grill with salads steaks and seafood near Friendly Center.", has_reservations: true, family_friendly: true, wifi: true, wireless_pay: true, open_now: "Open now 11am to 10pm", image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800", meals: ["Grilled Salmon", "Caesar Salad", "Ribeye Steak"] },
@@ -252,8 +279,12 @@ let currentPick = null;
 
 // i show a pick right away with no waiting for an api
 function showPick() {
+    if (!realRestaurants.length) {
+        return;
+    }
     const restaurant = realRestaurants[Math.floor(Math.random() * realRestaurants.length)];
-    const meal = restaurant.meals[Math.floor(Math.random() * restaurant.meals.length)];
+    const mealList = mealsByName[restaurant.name] || ["Chef's Special"];
+    const meal = mealList[Math.floor(Math.random() * mealList.length)];
     currentPick = restaurant;
     document.getElementById("pick_result").textContent = "How about " + meal + " from " + restaurant.name + "?";
     document.getElementById("pick_card").innerHTML = '<div class="pick_card_item"><img src="' + restaurant.image + '" alt="' + restaurant.name + '"><div class="pick_card_body"><h3>' + restaurant.name + '</h3><p>★ ' + restaurant.rating + '</p><p>Cuisine: ' + restaurant.cuisine + '</p><p>' + restaurant.address + '</p><p>Distance: ' + restaurant.distance_miles + ' miles</p><p>' + restaurant.open_now + '</p></div></div>';
@@ -300,8 +331,9 @@ document.getElementById("pick_close").addEventListener("click", function() {
     currentPick = null;
 });
 
-// i open the info page for a restaurant
+// i open the info page for a restaurant and i remember which one it is so location and call work
 function openInfo(restaurant) {
+    currentInfoRestaurant = restaurant;
     document.getElementById("info_image").src = restaurant.image;
     document.getElementById("info_title").textContent = restaurant.name;
     document.getElementById("info_rating").textContent = "★ " + restaurant.rating;
@@ -369,8 +401,26 @@ function getFilteredRestaurants() {
     });
 }
 
-// i load my restaurants and build the glass cards for the current page
-function loadRest() {
+// i load my restaurants from neon now and build the glass cards for the current page
+async function loadRest() {
+    try {
+        const response = await fetch("/api/restaurants");
+        const data = await response.json();
+        if (data && data.length) {
+            realRestaurants = data.map(function(r) {
+                r.rating = Number(r.rating);
+                r.lat = Number(r.lat);
+                r.lng = Number(r.lng);
+                r.meals = mealsByName[r.name] || ["Chef's Special"];
+                r.area = r.cuisine;
+                return r;
+            });
+        } else {
+            realRestaurants = localRestaurants;
+        }
+    } catch (err) {
+        realRestaurants = localRestaurants;
+    }
     const filtered = getFilteredRestaurants();
     const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
     if (currentPage > totalPages) {
@@ -386,12 +436,12 @@ function loadRest() {
     pageList.forEach(function(restaurant) {
         const card = document.createElement('div');
         card.className = 'card';
-        let buttons = '<button class="directions_btn">DIRECTIONS</button><button class="call_btn">CALL</button><button class="info_btn">INFO</button>';
+        let buttons = '<button class="directions_btn">LOCATION</button><button class="call_btn">CALL</button><button class="info_btn">INFO</button>';
         if (restaurant.has_reservations) {
             buttons = '<button class="reserve_btn">RESERVE</button>' + buttons;
         }
         const favIcon = favorites.includes(restaurant.name) ? "❤️" : "🤍";
-        card.innerHTML = '<button class="fav_btn">' + favIcon + '</button><img src="' + restaurant.image + '" alt="' + restaurant.name + '"><div class="card_body"><h3>' + restaurant.name + '</h3><p class="rating">★ ' + restaurant.rating + '</p><p>Cuisine: ' + restaurant.cuisine + '</p><div class="card_details"><p>' + restaurant.address + '</p><p>Distance: ' + restaurant.distance_miles + ' miles</p><p>' + restaurant.open_now + '</p>' + buttons + '</div></div>';
+        card.innerHTML = '<button class="fav_btn">' + favIcon + '</button><img src="' + restaurant.image + '" alt="' + restaurant.name + '"><div class="card_body"><h3>' + restaurant.name + '</h3><p class="rating">★ ' + restaurant.rating + '</p><p>Cuisine: ' + restaurant.cuisine + '</p><p>' + restaurant.distance_miles + ' miles • ' + restaurant.open_now + '</p><div class="card_details"><p>' + restaurant.address + '</p><p>Distance: ' + restaurant.distance_miles + ' miles</p><p>' + restaurant.open_now + '</p>' + buttons + '</div></div>';
         cardBox.appendChild(card);
         // i track your mouse on this card and i tilt it toward your cursor
         card.addEventListener("mousemove", function(event) {
@@ -460,10 +510,7 @@ document.getElementById("clear_filters").addEventListener("click", function() {
     loadRest();
 });
 
-// i hold the restaurant i am showing in info right now
-let currentInfoRestaurant = null;
-
-// i make reserve call directions info and favorites work on any card
+// i make reserve call location info and favorites work on any card
 document.querySelector(".cards").addEventListener("click", function(event) {
     const card = event.target.closest(".card");
     if (!card) {
@@ -492,18 +539,17 @@ document.querySelector(".cards").addEventListener("click", function(event) {
         window.location.href = "tel:" + restaurant.phone;
     }
     if (event.target.classList.contains("directions_btn")) {
-        window.open("https://www.google.com/maps/dir/?api=1&destination=" + restaurant.lat + "," + restaurant.lng, "_blank");
+        window.open("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(restaurant.name + " " + restaurant.address), "_blank");
     }
     if (event.target.classList.contains("info_btn")) {
-        currentInfoRestaurant = restaurant;
         openInfo(restaurant);
     }
 });
 
-// i open directions for the info restaurant when i click directions in info
+// i open the place on the map for the info restaurant when i click location in info
 document.getElementById("info_directions").addEventListener("click", function() {
     if (currentInfoRestaurant) {
-        window.open("https://www.google.com/maps/dir/?api=1&destination=" + currentInfoRestaurant.lat + "," + currentInfoRestaurant.lng, "_blank");
+        window.open("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(currentInfoRestaurant.name + " " + currentInfoRestaurant.address), "_blank");
     }
 });
 
