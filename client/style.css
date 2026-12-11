@@ -1,4 +1,4 @@
-/* i reset everything so it looks the same everywhere */
+/*reset everything so it looks the same everywhere */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -10,7 +10,7 @@ body {
     background: linear-gradient(135deg, aliceblue 0%, lavender 20%, lightblue 40%, powderblue 60%, lightsteelblue 80%, lavender 100%);
 }
 
-/* i hide all the screens by default and i only show one at a time */
+/*hide all the screens by default and only show one at a time*/
 .screen {
     display: none;
 }
@@ -19,14 +19,14 @@ body {
     display: block;
 }
 
-/* i split the login page in half with a soft gradient behind everything */
+/*split the login page in half with a soft gradient behind*/
 .container {
     display: flex;
     height: 100vh;
     background: linear-gradient(135deg, aliceblue 0%, lavender 20%, lightblue 40%, powderblue 60%, lightsteelblue 80%, lavender 100%);
 }
 
-/* i hold the pictures on the left side exactly half the screen */
+/*hold the pictures on the left side exactly half the screen*/
 .image_side {
     flex: 0 0 50%;
     width: 50%;
@@ -34,7 +34,7 @@ body {
     overflow: hidden;
 }
 
-/* i stack each picture on top of each other */
+/*stack each picture on top of each other */
 .slide {
     position: absolute;
     top: 0;
@@ -47,12 +47,12 @@ body {
     transition: opacity 5s ease-in-out;
 }
 
-/* i only show the one picture right now */
+/* show the one picture*/
 .slide.active {
     opacity: 1;
 }
 
-/* i hold the login on the right side exactly half the screen */
+/*hold the login on the right side */
 .login_side {
     flex: 0 0 50%;
     width: 50%;
@@ -66,7 +66,7 @@ body {
     animation: fadeIn 1s ease-in;
 }
 
-/* i hold the sign up on the right side exactly half the screen and i let it scroll because it is tall */
+/*the sign up on the right side exactly half the screen and let it scroll*/
 .signup_side {
     flex: 0 0 50%;
     width: 50%;
@@ -79,7 +79,7 @@ body {
     animation: fadeIn 1s ease-in;
 }
 
-/* i put a box around welcome to dinnrbite with a shadow that lifts it up */
+/*put a box around welcome to dinnrbite*/
 .welcome_box {
     background: white;
     padding: 48px;
@@ -95,7 +95,7 @@ body {
     justify-content: space-evenly;
 }
 
-/* i fade in from see through to shown */
+/* fade in  */
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -105,7 +105,7 @@ body {
     }
 }
 
-/* i pop up my pick card with a little bounce */
+/* pick buton bounce*/
 @keyframes popIn {
     from {
         transform: scale(0.8);
@@ -127,12 +127,12 @@ body {
     text-align: center;
 }
 
-/* i add a little space above the no account line */
+/* adding a little space from the add account */
 .login_side p:last-child {
     margin-top: 16px;
 }
 
-/* i make all the input boxes look the same */
+/* input boxes the same size */
 .login_side input {
     width: 100%;
     max-width: 380px;
@@ -163,7 +163,7 @@ body {
     font-size: 16px;
 }
 
-/* i make the password box look exactly like the email box */
+/* making pass words and email the same */
 .login_side .input_with_icon {
     width: 100%;
     max-width: 380px;
@@ -209,7 +209,7 @@ body {
     margin-top: 8px;
 }
 
-/* i turn the boxes green when they are valid */
+/* turn the boxes to green if valied */
 #username_box.valid,
 #firstname_box.valid,
 #lastname_box.valid,
@@ -226,7 +226,7 @@ body {
     color: green;
 }
 
-/* i turn the boxes red when they are not valid */
+/*turn the boxes red when they are not valid */
 #username_box.invalid,
 #firstname_box.invalid,
 #lastname_box.invalid,
@@ -272,7 +272,7 @@ body {
     word-wrap: break-word;
 }
 
-/* i make all the big navy blue buttons */
+/*navy blue buttons */
 .login_button {
     width: 100%;
     max-width: 380px;
@@ -314,7 +314,7 @@ body {
     margin-top: 12px;
 }
 
-/* i keep try this navy and bold but when i hover it the border turns blue and red */
+/*navy and bold but when i hover it the border turns blue and red */
 .cant_decide_button {
     width: 100%;
     max-width: 380px;
@@ -343,7 +343,7 @@ body {
     font-size: 16px;
 }
 
-/* i make every popup button blue like the search button */
+/*every popup button blue like the search button */
 .blue_button {
     display: inline-block;
     padding: 12px 24px;
@@ -405,7 +405,7 @@ body {
     text-decoration: none;
 }
 
-/* i put or in the middle of the line */
+/*the middle of the line */
 .divider {
     display: flex;
     align-items: center;
@@ -422,7 +422,7 @@ body {
     background: black;
 }
 
-/* i make the sign up box a white card on the right half with a light shadow */
+/*sign up box a white card on the right half with a light shadow */
 .signup_box {
     width: 100%;
     max-width: 440px;
@@ -537,7 +537,7 @@ body {
     font-size: 16px;
 }
 
-/* i make the top nav bar with my logo on the left my links in the middle and my pic on the right */
+/* top nav bar with logo on the left, links in the middle, pic on the right */
 .top_nav {
     display: flex;
     justify-content: space-between;
@@ -603,7 +603,7 @@ body {
     cursor: pointer;
 }
 
-/* i move welcome back in from the wall with padding on the left */
+/*welcome back in from the wall with padding on the left */
 header {
     padding: 32px 32px 8px 32px;
 }
@@ -612,7 +612,7 @@ header h2 {
     font-size: 32px;
 }
 
-/* i move the search boxes to the middle */
+/*the search boxes to the middle */
 .search_box {
     display: flex;
     justify-content: center;
@@ -622,7 +622,7 @@ header h2 {
     padding: 0 32px;
 }
 
-/* i put my filters in the middle under search */
+/* filters in the middle under search */
 .filter_box {
     display: flex;
     justify-content: center;
@@ -649,7 +649,7 @@ header h2 {
     cursor: pointer;
 }
 
-/* i removed the white box here so cant decide has no border around it */
+/*removed the white box here so cant decide has no border around it */
 .cant_decide {
     padding: 16px 32px 32px 32px;
     text-align: center;
@@ -684,7 +684,7 @@ header h2 {
     display: flex;
 }
 
-/* i show favorites as a heading when i am on the favorites view */
+/*favorites as a heading*/
 .favorites_heading {
     display: none;
     padding: 16px 32px 8px 32px;
@@ -704,7 +704,7 @@ header h2 {
     color: gray;
 }
 
-/* i make the pick card simple so it always shows */
+/*the pick card simple*/
 .pick_card_item {
     width: 100%;
     max-width: 380px;
@@ -780,7 +780,7 @@ header h2 {
     display: block;
 }
 
-/* i make the name and info glass so you can see the image through it */
+/* iapple glass body */
 .card_body {
     position: absolute;
     bottom: 0;
@@ -877,7 +877,7 @@ header h2 {
     color: gray;
 }
 
-/* i put back and next in the middle under the cards */
+/* the back and next*/
 .page_box {
     display: flex;
     justify-content: center;
@@ -890,7 +890,7 @@ header h2 {
     font-weight: bold;
 }
 
-/* i make the footer horizontal with info about and contact side by side */
+/* footer being horizontal */
 .footer {
     background: white;
     padding: 24px 32px;
@@ -917,7 +917,7 @@ header h2 {
     margin-top: 16px;
 }
 
-/* i make settings and info pop up in the middle of the screen */
+/*info pop up in the middle of the screen */
 .settings_popup {
     display: none;
     position: fixed;
@@ -935,7 +935,7 @@ header h2 {
     display: flex;
 }
 
-/* i make settings brighter and neater with white and light blue */
+/* settings brighter and neater with white and light blue */
 .settings_box {
     max-width: 440px;
     width: 90%;
@@ -1011,7 +1011,7 @@ header h2 {
     padding: 0 20px 24px 20px;
 }
 
-/* i make it fit on a tablet */
+/*fit  it on a tablet */
 @media (max-width: 900px) {
     .cards {
         grid-template-columns: repeat(2, 1fr);
@@ -1038,7 +1038,7 @@ header h2 {
     }
 }
 
-/* i make it fit on a phone */
+/*fit on a phone */
 @media (max-width: 600px) {
     .container {
         flex-direction: column;
@@ -1100,7 +1100,7 @@ header h2 {
     }
 }
 
-/* i stack everything on a phone instead of side by side */
+/*stack everything on a phone instead of side by side */
 @media (max-width: 768px) {
     .container {
         flex-direction: column;

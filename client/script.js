@@ -1,4 +1,4 @@
-// i hide every screen then show just the one i want
+// hiding everything from the screen 
 function showScreen(id) {
     document.querySelectorAll(".screen").forEach(function(screen) {
         screen.classList.remove("active");
@@ -6,7 +6,7 @@ function showScreen(id) {
     document.getElementById(id).classList.add("active");
 }
 
-// i run this after google signs me in
+// run after google sign in 
 function handleGoogleSignIn(response) {
     const token = response.credential;
     const base64 = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
@@ -18,7 +18,7 @@ function handleGoogleSignIn(response) {
     showScreen("home_screen");
 }
 
-// i set up google and i draw the real google button behind my old button
+// the set up google and the google buttons to my website
 window.onload = function() {
     google.accounts.id.initialize({
         client_id: "140277740954-euoqoqc09gjnh8f64roevf3rnv5m6lm6.apps.googleusercontent.com",
@@ -31,7 +31,7 @@ window.onload = function() {
     document.getElementById("google_button").style.display = "none";
 };
 
-// i click the hidden real google button when i click my old button
+// hid old google button replace with wensite button
 document.getElementById("login_button").addEventListener("click", function() {
     const realButton = document.querySelector("#google_button div[role=button]");
     if (realButton) {
@@ -39,7 +39,7 @@ document.getElementById("login_button").addEventListener("click", function() {
     }
 });
 
-// i check empty first before i let you sign in
+// cheing if empty then procces
 document.getElementById("signin_button").addEventListener("click", function() {
     const email = document.getElementById("login_email").value;
     const password = document.getElementById("login_password").value;
@@ -56,7 +56,7 @@ document.getElementById("signin_button").addEventListener("click", function() {
     showScreen("home_screen");
 });
 
-// i show or hide my password when i click the eye
+// hide and shwo pass word with eye
 document.getElementById("toggle_password").addEventListener("click", function() {
     const passwordInput = document.getElementById("login_password");
     if (passwordInput.type === "password") {
@@ -66,7 +66,7 @@ document.getElementById("toggle_password").addEventListener("click", function() 
     }
 });
 
-// i show a reset message when i click forgot password
+// resetn message when forget
 document.getElementById("forgot_link").addEventListener("click", function(event) {
     event.preventDefault();
     const email = document.getElementById("login_email").value;
@@ -78,19 +78,19 @@ document.getElementById("forgot_link").addEventListener("click", function(event)
     error.textContent = "Reset link sent to " + email;
 });
 
-// i show the sign up screen when i click sign up
+// showing sign up screen
 document.getElementById("signup_link").addEventListener("click", function(event) {
     event.preventDefault();
     showScreen("signup_screen");
 });
 
-// i go back to login when i click log in on the sign up page
+// igoign back to login screnen if user go to log in sign up
 document.getElementById("login_link").addEventListener("click", function(event) {
     event.preventDefault();
     showScreen("login_screen");
 });
 
-// i check every box before i let you create an account
+// chekcing every box is filled
 document.getElementById("signup_button").addEventListener("click", function() {
     const username = document.getElementById("signup_username").value;
     const firstName = document.getElementById("signup_first_name").value;
@@ -119,23 +119,23 @@ document.getElementById("signup_button").addEventListener("click", function() {
     showScreen("home_screen");
 });
 
-// i clear my saved user and go back to login when i log out
+// clear teh save user when logined in 
 document.getElementById("logout_button").addEventListener("click", function() {
     localStorage.removeItem("dinnrbite_user");
     showScreen("login_screen");
 });
 
-// i open my settings popup when i click my profile pic
+// profile pic open settings
 document.getElementById("profile_pic_btn").addEventListener("click", function() {
     document.getElementById("settings_popup").classList.add("active");
 });
 
-// i close my settings popup when i click close
+// clsonig setting pop up
 document.getElementById("close_settings").addEventListener("click", function() {
     document.getElementById("settings_popup").classList.remove("active");
 });
 
-// i save my settings when i click save
+// saving setting when save
 document.getElementById("save_settings").addEventListener("click", function() {
     const name = document.getElementById("settings_name_input").value;
     const username = document.getElementById("settings_username_input").value;
@@ -153,7 +153,7 @@ document.getElementById("save_settings").addEventListener("click", function() {
     document.getElementById("settings_saved").textContent = "Settings saved";
 });
 
-// i change my profile picture when i pick a photo
+// chaning pf pic
 document.getElementById("profile_upload").addEventListener("change", function(event) {
     const file = event.target.files[0];
     if (!file) {
@@ -166,27 +166,27 @@ document.getElementById("profile_upload").addEventListener("change", function(ev
     reader.readAsDataURL(file);
 });
 
-// i close my info page when i click close
+// clsoe info
 document.getElementById("close_info").addEventListener("click", function() {
     document.getElementById("info_popup").classList.remove("active");
 });
 
-// i hold my favorite restaurants in a list
+// favorite restaurants in a list
 let favorites = [];
 
-// i hold which view i am on home or favorites
+// viewing form home or favorites
 let currentView = "home";
 
-// i hold which page i am on
+// whagt page you are on
 let currentPage = 1;
 
-// i show 8 cards per page
+// showing 8 cards
 const pageSize = 8;
 
-// i hold the restaurant i am showing in info right now
+// showing infor what present card
 let currentInfoRestaurant = null;
 
-// i show only my favorites when i click favorites in the nav
+// showing only fav vorites
 document.getElementById("nav_favorites").addEventListener("click", function() {
     currentView = "favorites";
     document.getElementById("cant_decide_section").style.display = "none";
@@ -195,7 +195,7 @@ document.getElementById("nav_favorites").addEventListener("click", function() {
     loadRest();
 });
 
-// i go home when i click home in the nav
+// going to home when click on hom ein nav
 document.getElementById("nav_home").addEventListener("click", function() {
     currentView = "home";
     document.getElementById("cant_decide_section").style.display = "block";
@@ -204,12 +204,12 @@ document.getElementById("nav_home").addEventListener("click", function() {
     loadRest();
 });
 
-// i open my settings popup when i click settings in the nav
+// open setting when clicking on settings
 document.getElementById("nav_settings").addEventListener("click", function() {
     document.getElementById("settings_popup").classList.add("active");
 });
 
-// i open info from the footer when i click info there
+// open info on the fotoer
 document.getElementById("footer_info").addEventListener("click", function() {
     currentInfoRestaurant = null;
     document.getElementById("info_title").textContent = "About DinnrBite";
@@ -221,20 +221,20 @@ document.getElementById("footer_info").addEventListener("click", function() {
     document.getElementById("info_popup").classList.add("active");
 });
 
-// i show about from the footer when i click about there
+// the about from the footer
 document.getElementById("footer_about").addEventListener("click", function() {
     alert("DinnrBite is a restaurant picker for couples in Greensboro NC. It was built for CSC 372 at UNCG.");
 });
 
-// i show contact from the footer when i click contact there
+// contract inro
 document.getElementById("footer_contact").addEventListener("click", function() {
     alert("Contact DinnrBite at royraguilar0504@gmail.com");
 });
 
-// i hold my restaurants from neon now not hard coded
+// hold from neon
 let realRestaurants = [];
 
-// i hold meals by name so try this still works instantly
+// the mealsa from the resrants
 const mealsByName = {
     "Print Works Bistro": ["Grilled Salmon", "Steak Frites", "Chicken Piccata"],
     "Lucky 32 Southern Kitchen": ["Fried Chicken", "Shrimp and Grits", "Meatloaf"],
@@ -254,7 +254,8 @@ const mealsByName = {
     "La Bamba Mexican and Spanish Restaurant": ["Chicken Fajitas", "Beef Enchiladas", "Chips and Guacamole"]
 };
 
-// i hold a local copy just in case neon is slow in class
+// find a way to to local lsit on the restrants
+//hard coding list
 const localRestaurants = [
     { name: "Print Works Bistro", cuisine: "American", area: "American", rating: 4.5, distance_miles: 6, address: "702 Green Valley Rd, Greensboro, NC 27408", lat: 36.0936, lng: -79.8245, phone: "3363790699", website: "https://www.printworksbistro.com", about: "A cozy bistro in the Proximity Hotel with fresh American food and a calm date night feel.", has_reservations: true, family_friendly: true, wifi: true, wireless_pay: true, open_now: "Open now 11am to 10pm", image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800", meals: ["Grilled Salmon", "Steak Frites", "Chicken Piccata"] },
     { name: "Lucky 32 Southern Kitchen", cuisine: "Southern", area: "American", rating: 4.6, distance_miles: 7, address: "1421 Westover Terrace, Greensboro, NC 27408", lat: 36.1050, lng: -79.8220, phone: "3363700707", website: "https://www.lucky32.com", about: "Southern comfort food with local ingredients and a warm family feel.", has_reservations: true, family_friendly: true, wifi: true, wireless_pay: true, open_now: "Open now 11am to 9pm", image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800", meals: ["Fried Chicken", "Shrimp and Grits", "Meatloaf"] },
@@ -274,7 +275,7 @@ const localRestaurants = [
     { name: "La Bamba Mexican and Spanish Restaurant", cuisine: "Mexican", area: "Mexican", rating: 4.4, distance_miles: 8, address: "1705 Battleground Ave, Greensboro, NC 27408", lat: 36.1100, lng: -79.8200, phone: "3362888744", website: "https://www.labambagreensboro.com", about: "Mexican and Spanish food with fajitas and margaritas near Friendly Center.", has_reservations: true, family_friendly: true, wifi: true, wireless_pay: true, open_now: "Open now 11am to 10pm", image: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800", meals: ["Chicken Fajitas", "Beef Enchiladas", "Chips and Guacamole"] }
 ];
 
-// i hold the restaurant i picked right now
+// hold resrants
 let currentPick = null;
 
 // i show a pick right away with no waiting for an api
@@ -292,12 +293,12 @@ function showPick() {
     document.getElementById("pick_card").scrollIntoView();
 }
 
-// i show a pick when i click try this
+// cant decide button
 document.getElementById("cant_decide_button").addEventListener("click", function() {
     showPick();
 });
 
-// i save my pick as a favorite when i click favorite
+// saving to favorites
 document.getElementById("pick_fav").addEventListener("click", function() {
     if (!currentPick) {
         alert("Click Try this first");
@@ -309,12 +310,12 @@ document.getElementById("pick_fav").addEventListener("click", function() {
     alert(currentPick.name + " added to favorites");
 });
 
-// i skip my pick and show a new one when i click skip
+// skip button
 document.getElementById("pick_skip").addEventListener("click", function() {
     showPick();
 });
 
-// i open info for my pick when i click info
+//opens info
 document.getElementById("pick_info").addEventListener("click", function() {
     if (!currentPick) {
         alert("Click Try this first");
@@ -323,7 +324,7 @@ document.getElementById("pick_info").addEventListener("click", function() {
     openInfo(currentPick);
 });
 
-// i close my pick when i click close
+// the close
 document.getElementById("pick_close").addEventListener("click", function() {
     document.getElementById("pick_result").textContent = "";
     document.getElementById("pick_card").innerHTML = "";
@@ -331,7 +332,7 @@ document.getElementById("pick_close").addEventListener("click", function() {
     currentPick = null;
 });
 
-// i open the info page for a restaurant and i remember which one it is so location and call work
+// rmeeberthign the location, call, cusisine, distance, website etc
 function openInfo(restaurant) {
     currentInfoRestaurant = restaurant;
     document.getElementById("info_image").src = restaurant.image;
@@ -346,18 +347,18 @@ function openInfo(restaurant) {
     document.getElementById("info_popup").classList.add("active");
 }
 
-// i run the slideshow this is the fun part
+//run the slideshow this is the fun part
 var slides = document.querySelectorAll(".slide");
 var currentSlide = 0;
 
-// i hide the one showing and fade in the next one every 5 seconds
+// fades new pick every 5 sec
 setInterval(function() {
     slides[currentSlide].classList.remove("active");
     currentSlide = (currentSlide + 1) % slides.length;
     slides[currentSlide].classList.add("active");
 }, 5000);
 
-// i filter by search cuisine location rating family wifi wireless and reservations
+// filter by search cuisine location rating family wifi wireless and reservations
 function getFilteredRestaurants() {
     const searchText = document.getElementById("search").value.toLowerCase().trim();
     const foodText = document.getElementById("food_type").value.toLowerCase().trim();
@@ -401,7 +402,7 @@ function getFilteredRestaurants() {
     });
 }
 
-// i load my restaurants from neon now and build the glass cards for the current page
+// speaical hover glass cards
 async function loadRest() {
     try {
         const response = await fetch("/api/restaurants");
@@ -443,7 +444,7 @@ async function loadRest() {
         const favIcon = favorites.includes(restaurant.name) ? "❤️" : "🤍";
         card.innerHTML = '<button class="fav_btn">' + favIcon + '</button><img src="' + restaurant.image + '" alt="' + restaurant.name + '"><div class="card_body"><h3>' + restaurant.name + '</h3><p class="rating">★ ' + restaurant.rating + '</p><p>Cuisine: ' + restaurant.cuisine + '</p><p>' + restaurant.distance_miles + ' miles • ' + restaurant.open_now + '</p><div class="card_details"><p>' + restaurant.address + '</p><p>Distance: ' + restaurant.distance_miles + ' miles</p><p>' + restaurant.open_now + '</p>' + buttons + '</div></div>';
         cardBox.appendChild(card);
-        // i track your mouse on this card and i tilt it toward your cursor
+        //tracker sofr mouse when use hovers over card
         card.addEventListener("mousemove", function(event) {
             const rect = card.getBoundingClientRect();
             const x = event.clientX - rect.left;
@@ -464,13 +465,13 @@ async function loadRest() {
     });
 }
 
-// i go to the next page when i click next
+// going next button
 document.getElementById("next_button").addEventListener("click", function() {
     currentPage = currentPage + 1;
     loadRest();
 });
 
-// i go back a page when i click back
+//going bsack button
 document.getElementById("back_button").addEventListener("click", function() {
     if (currentPage > 1) {
         currentPage = currentPage - 1;
@@ -478,25 +479,25 @@ document.getElementById("back_button").addEventListener("click", function() {
     loadRest();
 });
 
-// i run the filter every time i type in any of the three boxes
+// running filter when user picks
 document.getElementById("search").addEventListener("input", function() { currentPage = 1; loadRest(); });
 document.getElementById("food_type").addEventListener("input", function() { currentPage = 1; loadRest(); });
 document.getElementById("location").addEventListener("input", function() { currentPage = 1; loadRest(); });
 
-// i run the filter when i click the search button
+// running the filter
 document.getElementById("search_button").addEventListener("click", function() {
     currentPage = 1;
     loadRest();
 });
 
-// i run the filter when i change any filter
+// filters added
 document.getElementById("filter_rating").addEventListener("change", function() { currentPage = 1; loadRest(); });
 document.getElementById("filter_family").addEventListener("change", function() { currentPage = 1; loadRest(); });
 document.getElementById("filter_wifi").addEventListener("change", function() { currentPage = 1; loadRest(); });
 document.getElementById("filter_wireless").addEventListener("change", function() { currentPage = 1; loadRest(); });
 document.getElementById("filter_reserve").addEventListener("change", function() { currentPage = 1; loadRest(); });
 
-// i clear all my filters when i click clear filters
+// clear all fitler
 document.getElementById("clear_filters").addEventListener("click", function() {
     document.getElementById("filter_rating").value = "0";
     document.getElementById("filter_family").checked = false;
@@ -510,7 +511,7 @@ document.getElementById("clear_filters").addEventListener("click", function() {
     loadRest();
 });
 
-// i make reserve call location info and favorites work on any card
+// ireserves and faorites whe user picks card
 document.querySelector(".cards").addEventListener("click", function(event) {
     const card = event.target.closest(".card");
     if (!card) {
@@ -546,21 +547,21 @@ document.querySelector(".cards").addEventListener("click", function(event) {
     }
 });
 
-// i open the place on the map for the info restaurant when i click location in info
+// place of the loction user chooses
 document.getElementById("info_directions").addEventListener("click", function() {
     if (currentInfoRestaurant) {
         window.open("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(currentInfoRestaurant.name + " " + currentInfoRestaurant.address), "_blank");
     }
 });
 
-// i call the info restaurant when i click call in info
+// cal the info button of the call
 document.getElementById("info_call").addEventListener("click", function() {
     if (currentInfoRestaurant) {
         window.location.href = "tel:" + currentInfoRestaurant.phone;
     }
 });
 
-// i check if my username is taken as i type it
+// chelcing if user name is taken
 const takenUsernames = ["admin", "roy", "user", "test"];
 document.getElementById("signup_username").addEventListener("input", function() {
     const username = this.value.toLowerCase();
@@ -592,7 +593,7 @@ document.getElementById("signup_username").addEventListener("input", function() 
     status.textContent = "";
 });
 
-// i check if my first name is letters only
+//first name only letters to verify
 document.getElementById("signup_first_name").addEventListener("input", function() {
     const name = this.value;
     const box = document.getElementById("firstname_box");
@@ -618,7 +619,7 @@ document.getElementById("signup_first_name").addEventListener("input", function(
     status.textContent = "First name must be letters only";
 });
 
-// i check if my last name is letters only
+//last name only with letters
 document.getElementById("signup_last_name").addEventListener("input", function() {
     const name = this.value;
     const box = document.getElementById("lastname_box");
@@ -644,7 +645,7 @@ document.getElementById("signup_last_name").addEventListener("input", function()
     status.textContent = "Last name must be letters only";
 });
 
-// i check if my email has an @ in it
+// useing the @ to verify email
 document.getElementById("signup_email").addEventListener("input", function() {
     const email = this.value;
     const box = document.getElementById("email_box");
@@ -669,7 +670,7 @@ document.getElementById("signup_email").addEventListener("input", function() {
     status.textContent = "Email must have an @";
 });
 
-// i check if my birthday makes me 18 or older
+// birthday mvalied if user is 18 or older
 document.getElementById("signup_birthday").addEventListener("change", function() {
     const box = document.getElementById("birthday_box");
     const check = document.getElementById("birthday_check");
@@ -700,7 +701,7 @@ document.getElementById("signup_birthday").addEventListener("change", function()
     status.textContent = "You must be at least 18 years old";
 });
 
-// i show or hide my sign up password when i click the eye
+// sign up eye hide or not
 document.getElementById("toggle_signup_password").addEventListener("click", function() {
     const passwordInput = document.getElementById("signup_password");
     if (passwordInput.type === "password") {
@@ -710,7 +711,7 @@ document.getElementById("toggle_signup_password").addEventListener("click", func
     }
 });
 
-// i find my address as i type it using photon in the us only
+//finding address as type using photon in the us only
 document.getElementById("signup_location").addEventListener("input", async function() {
     const query = this.value;
     const list = document.getElementById("address_suggestions");
